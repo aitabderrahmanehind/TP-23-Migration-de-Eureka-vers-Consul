@@ -1,0 +1,24 @@
+server:
+  port: 8089 # Port du service
+spring:
+  cloud:
+    consul:
+      discovery:
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+        hostname: localhost
+        prefer-ip-address: true
+  application:
+    name: SERVICE-CAR
+  config:
+    import: "optional:consul:" # Importation config Consul
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/carservicedb?createDatabaseIfNotExist=true
+    username: "root"
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+

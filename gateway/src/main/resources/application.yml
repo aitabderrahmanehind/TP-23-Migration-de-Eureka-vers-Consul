@@ -1,0 +1,18 @@
+server:
+  port: 8888 # Port de la Gateway
+
+spring:
+  application:
+    name: GATEWAY-SERVICE
+  cloud:
+    consul:
+      discovery:
+        hostname: localhost
+        prefer-ip-address: true
+  config:
+    import: "optional:consul:" # Config via Consul
+    enabled: true
+
+eureka:
+  instance:
+    hostname: localhost
